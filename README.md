@@ -1,6 +1,6 @@
 # Codex 工作流
 
-这套配置用于开放式研发和代码审查。自主研发 Skill 指导调研、设计取舍、实验和验证。工作配置模板约定怎样推进工作、核对实际结果，并用自然的中文汇报。
+Skill 是放在 `SKILL.md` 里的可复用任务指引。这套 Skill 用于开放式研发，帮助 Codex 调研、设计、实现和验证。`AGENTS.md` 模板提供日常工程协作和交付沟通规则。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -10,10 +10,16 @@
 
 ## 安装
 
-1. 把整个 `skills/autonomous-research-development` 文件夹复制到目标项目的 `.agents/skills/`。希望所有项目都能使用时，复制到用户目录下的 `~/.agents/skills/`。保留文件夹里的 `references/`。
-2. 将 [工作配置模板](templates/AGENTS.md) 中需要的规则合并到目标项目根目录的 `AGENTS.md`。希望跨项目使用时，可以合并到 `~/.codex/AGENTS.md`。已有配置建议保留，再按项目补充具体约定。
-3. 开启新的 Codex 会话，输入 `$autonomous-research-development`，再描述目标、已有约束和希望验证的结果。
+1. 下载或克隆本仓库。将 `skills/autonomous-research-development/` 完整复制到目标项目的 `.agents/skills/`，使入口位于 `.agents/skills/autonomous-research-development/SKILL.md`。希望所有项目都能使用时，复制到 `~/.agents/skills/`。
+2. 如需工作配置，把 [模板](templates/AGENTS.md) 中需要的规则合并到项目根目录的 `AGENTS.md`。全局配置默认位于 `~/.codex/AGENTS.md`。如果设置了 `CODEX_HOME`，使用该目录。已有 `AGENTS.override.md` 时，将规则合并到实际生效的文件。
+3. 在目标项目打开 Codex 会话，输入 `$autonomous-research-development` 选择 Skill，再描述目标、约束和验收条件。如果列表里找不到该 Skill，重启 Codex。
 
 Skill 适合需要自主探索的研发任务。普通小改和常规排障沿用项目原有做法。需要专项审查时，明确提出 Review 或审计要求。
 
-[Codex Skills 文档](https://developers.openai.com/codex/skills) · [AGENTS.md 指南](https://developers.openai.com/codex/guides/agents-md)
+[Codex Skills 文档](https://learn.chatgpt.com/docs/build-skills) · [AGENTS.md 指南](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
+## 许可证
+
+本仓库的 README、自主研发 Skill、Review 指引和 AGENTS.md 工作配置模板（含 Human Communication）均采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。完整条款见 [LICENSE](LICENSE)。
+
+许可允许分享和改编，包括商业使用。再分发时，请适当署名、附上许可链接，并标注所做的修改。推荐署名为 [lunarine-labs/codex-workflow](https://github.com/lunarine-labs/codex-workflow)。第三方名称、商标及外链内容按其各自的权利与条款处理。
